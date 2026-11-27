@@ -13,25 +13,6 @@ The chatbot uses a two-layer LSTM encoder-decoder architecture to learn mappings
 - **Inference:** Uses separately constructed encoder and decoder models for autoregressive response generation.
 - **Deployment:** Provides an interactive chatbot interface using Gradio.
 
-## Project Structure
-
-```text
-seq2seq-chatbot/
-│
-├── app.py                             # Gradio application
-├── models/
-│     └── encoder_model.keras          # Encoder inference model
-│     └── decoder_model.keras          # Decoder inference model
-│
-├── chatbot_tokenizer_enc.pkl            # Encoder tokenizer
-├── chatbot_tokenizer_dec.pkl            # Decoder tokenizer
-│
-├── requirements.txt             # Project dependencies
-├── README.md
-│
-└── seq2seq_training.ipynb   # Data preprocessing and training
-```
-
 ## Deployment
 
 ![image.png](image.png)
@@ -52,6 +33,24 @@ The deployment allows users to interact with the trained chatbot through a brows
 
 **Hugging Face Repository:** [abhinay1289/Encoder-Decoder-based-ChatBot](https://huggingface.co/spaces/abhinay1289/Encoder-Decoder-based-ChatBot/tree/main)
 
+## Project Structure
+
+```text
+seq2seq-chatbot/
+│
+├── app.py                             # Gradio application
+├── models/
+│     └── encoder_model.keras          # Encoder inference model
+│     └── decoder_model.keras          # Decoder inference model
+│
+├── chatbot_tokenizer_enc.pkl            # Encoder tokenizer
+├── chatbot_tokenizer_dec.pkl            # Decoder tokenizer
+│
+├── requirements.txt             # Project dependencies
+├── README.md
+│
+└── seq2seq_training.ipynb   # Data preprocessing and training
+```
 
 ## Model Training
 
