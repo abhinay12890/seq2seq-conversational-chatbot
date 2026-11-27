@@ -1,16 +1,32 @@
-import joblib 
-tokenizer_enc=joblib.load("chatbot_tokenizer_enc.pkl")
-tokenizer_dec=joblib.load("chatbot_tokenizer_dec.pkl")
-
+import streamlit as st
+import joblib
+import numpy as np
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 from tensorflow.keras.models import load_model
-import numpy as np
-
-encoder_model=load_model("models/chatbot_encoder.keras")
-decoder_model=load_model("models/chatbot_decoder.keras")
 
 
-def chatbot_response(text,history):
+st.set_page_config(
+    page_title="Seq2Seq Conversational Chatbot",
+    page_icon="💬",
+    layout="centered"
+)
+
+st.title("💬 Seq2Seq Conversational Chatbot")
+st.caption("Powered by a custom TensorFlow Encoder-Decoder LSTM model")
+
+@st.cache_resource
+def load_chatbot():
+    tokenizer_enc=joblib.load("chatbot_tokenizer_enc.pkl")
+    tokenizer_dec=joblib.load("chatbot_tokenizer_dec.pkl")
+
+    encoder_model=load_model("models/chatbot_encoder.keras")
+    decoder_model=load_model("models/chatbot_decoder.keras")
+    return tokenizer_enc,tokenizer_dec,encoder_model,decoder_model
+
+tokenizer_enc,tokenizer_dec,encoder_model,decoder_model=load_chatbot()
+
+
+def chatbot_response(text):
     input_seq=tokenizer_enc.texts_to_sequences([text])
     input_seq=pad_sequences(input_seq,maxlen=60,padding="post",truncating="post")
     state_value=encoder_model.predict(input_seq,verbose=0)
@@ -30,24 +46,27 @@ def chatbot_response(text,history):
             predicted.append(word)
     return " ".join(predicted)
 
+if "messages" not in st.session_state:
+    st.session_state.messages=[]
 
-import gradio as gr
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
 
-
-demo = gr.ChatInterface(
-    fn=chatbot_response,
-    title="Seq2Seq Conversational Chatbot",
-    description="An AI chatbot powered by a custom TensorFlow Seq2Seq model.",
-    examples=[
-        "Hello!",
-        "How are you?",
-        "What are you doing?",
-        "Can you help me?"
-    ],
-    textbox=gr.Textbox(
-        placeholder="Type your message here...",
-        container=False
+if prompt := st.chat_input("Type your message here.."):
+    st.session_state.messages.append(
+        {"role":"user","content":prompt}
     )
-)
+    with st.chat_message("user"):
+        st.markdown(prompt)
+    with st.chat_message("bot"):
+        with st.spinner("Generating response..."):
+            response=chatbot_response(prompt)
+        st.markdown(response)
+    st.session_state.messages.append(
+        {"role":"bot","content":response}
+    )
 
-demo.launch()
+if st.sidebar.button("Clear conversation"):
+    st.session_state.messages=[]
+    st.rerun()
