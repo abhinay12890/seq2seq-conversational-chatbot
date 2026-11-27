@@ -2,7 +2,7 @@
 
 A conversational chatbot built using a **Sequence-to-Sequence (Seq2Seq) architecture with stacked LSTM networks**. The model learns conversational patterns from the DailyDialog dataset and generates contextually relevant responses using an encoder-decoder architecture.
 
-The project covers the complete deep learning workflow, from conversational data preprocessing and sequence generation to model training, inference optimization, and deployment through a Gradio interface on [Hugging Face Spaces.](https://huggingface.co/spaces/abhinay1289/Encoder-Decoder-based-ChatBot/tree/main)
+The project covers the complete deep learning workflow, from conversational data preprocessing and sequence generation to model training, inference optimization, and deployment through a Streamlit interface on [abhinay-chatbot](https://abhinay-chatbot.streamlit.app/)
 
 ## Project Overview
 
@@ -17,7 +17,7 @@ The chatbot uses a two-layer LSTM encoder-decoder architecture to learn mappings
 
 ![image.png](image.png)
 
-Developed an interactive chatbot interface using **Gradio** and deployed the application on Hugging Face Spaces.
+Developed an interactive chatbot interface using **Streamlit** and deployed the application on Streamlit community.
 
 Deployment components:
 
@@ -25,13 +25,11 @@ Deployment components:
 - Separate encoder and decoder inference models.
 - Encoder and decoder tokenizers.
 - Custom response-generation function.
-- Gradio-based conversational interface.
+- Streamlit-based conversational interface.
 
 The deployment allows users to interact with the trained chatbot through a browser without manually executing inference code.
 
-**Live Demo:** [Demo](https://huggingface.co/spaces/abhinay1289/Encoder-Decoder-based-ChatBot)
-
-**Hugging Face Repository:** [abhinay1289/Encoder-Decoder-based-ChatBot](https://huggingface.co/spaces/abhinay1289/Encoder-Decoder-based-ChatBot/tree/main)
+**Live Demo:** [abhinay-chatbot](https://abhinay-chatbot.streamlit.app/)
 
 ## Project Structure
 
@@ -115,7 +113,7 @@ DailyDialog is a multi-turn conversational dataset containing everyday dialogues
 
 ### Data Preprocessing
 
-Implemented a custom data-loading and preprocessing function to transform raw dialogue files into question-answer pairs.
+Implemented a custom data-loading and preprocessing function to transform raw dialogue files into sequence-to-sequence pairs.
 
 Key preprocessing steps:
 
@@ -297,7 +295,7 @@ This implements **autoregressive sequence generation**, where each predicted tok
 - Understanding encoder-decoder state transfer using LSTM hidden and cell states.
 - Optimizing model training with learning-rate scheduling, model checkpointing, and early stopping.
 - Separating training and inference architectures for efficient autoregressive text generation.
-- Deploying a custom deep learning application using Gradio and Hugging Face Spaces.
+- Deploying a custom deep learning application using Streamlit.
 
 ---
 
