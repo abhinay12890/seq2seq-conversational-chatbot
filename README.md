@@ -11,7 +11,7 @@ The chatbot uses a two-layer LSTM encoder-decoder architecture to learn mappings
 - **Encoder:** Processes variable-length user input sequences and extracts conversational representations.
 - **Decoder:** Generates responses token by token using the encoder's hidden and cell states.
 - **Inference:** Uses separately constructed encoder and decoder models for autoregressive response generation.
-- **Deployment:** Provides an interactive chatbot interface using Gradio.
+- **Deployment:** Provides an interactive chatbot interface using Streamlit.
 
 ## Deployment
 
