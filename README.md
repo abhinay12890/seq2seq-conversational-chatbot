@@ -36,7 +36,7 @@ The deployment allows users to interact with the trained chatbot through a brows
 ```text
 seq2seq-chatbot/
 │
-├── app.py                             # Gradio application
+├── app.py                             # Streamlit application
 ├── models/
 │     └── encoder_model.keras          # Encoder inference model
 │     └── decoder_model.keras          # Decoder inference model
