@@ -2,7 +2,7 @@
 
 A conversational chatbot built using a **Sequence-to-Sequence (Seq2Seq) architecture with stacked LSTM networks**. The model learns conversational patterns from the DailyDialog dataset and generates contextually relevant responses using an encoder-decoder architecture.
 
-The project covers the complete deep learning workflow, from conversational data preprocessing and sequence generation to model training, inference optimization, and deployment through a Streamlit interface on [abhinay-chatbot](https://abhinay-chatbot.streamlit.app/)
+The project covers the complete deep learning workflow, from conversational data preprocessing and sequence generation to model training, inference and deployment through a Streamlit interface on [abhinay-chatbot](https://abhinay-chatbot.streamlit.app/)
 
 ## Project Overview
 
